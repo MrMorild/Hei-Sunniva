@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hei Sunniva!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0d0f14;
+      color: #f0ece4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    .orb1 { width: 500px; height: 500px; background: #f56a9a; top: -120px; left: -100px; animation-delay: 0s; }
+    .orb2 { width: 400px; height: 400px; background: #f5a06a; bottom: -100px; right: -80px; animation-delay: -4s; }
+    .orb3 { width: 300px; height: 300px; background: #f56a6a; top: 50%; left: 60%; animation-delay: -7s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.08); }
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 3rem 2rem;
+      max-width: 700px;
+    }
+
+    .label {
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #cc9faf;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #f0ece4 30%, #f5a0bf 70%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.5s;
+    }
+
+    .name {
+      -webkit-text-fill-color: transparent;
+      background: linear-gradient(135deg, #f56a9a, #f5a06a);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .subtitle {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      font-weight: 300;
+      color: #8a8591;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.9s;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, #f56a9a, #f5a06a);
+      margin: 2rem auto;
+      border-radius: 2px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.2s;
+    }
+
+    /* Knapp */
+    .btn-wrap {
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 1.4s;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #f56a9a, #f5a06a);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 50px;
+      padding: 0.9rem 2rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 30px rgba(245, 106, 154, 0.3);
+      letter-spacing: 0.02em;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 40px rgba(245, 106, 154, 0.45);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .heart {
+      font-size: 1.1rem;
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14%       { transform: scale(1.3); }
+      28%       { transform: scale(1); }
+      42%       { transform: scale(1.2); }
+      56%       { transform: scale(1); }
+    }
+
+    /* Modal overlay */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay.show {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .modal {
+      background: #16181f;
+      border: 0.5px solid rgba(245, 106, 154, 0.3);
+      border-radius: 20px;
+      padding: 2.5rem 2.5rem 2rem;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.8) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-hearts {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+
+    .modal h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f56a9a, #f5a06a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .modal p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: #8a8591;
+      line-height: 1.7;
+      margin-bottom: 0.6rem;
+    }
+
+    .love-meter {
+      margin: 1.5rem 0;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .love-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f56a9a, #f5a06a);
+      border-radius: 50px;
+      transition: width 1.5s cubic-bezier(0.34, 1.1, 0.64, 1);
+    }
+
+    .love-label {
+      font-size: 0.75rem;
+      color: #f5a06a;
+      margin-top: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .close-btn {
+      margin-top: 1.5rem;
+      background: transparent;
+      border: 0.5px solid rgba(255,255,255,0.15);
+      color: #6e6a7a;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      border-radius: 50px;
+      padding: 0.5rem 1.5rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .close-btn:hover {
+      border-color: rgba(245, 106, 154, 0.4);
+      color: #f0ece4;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      position: fixed;
+      bottom: 1.5rem;
+      font-size: 11px;
+      color: #3e3a4a;
+      letter-spacing: 0.1em;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <main>
+    <p class="label">En liten hilsen til deg</p>
+    <h1>Hei<br><span class="name">Sunniva</span></h1>
+    <div class="divider"></div>
+    <p class="subtitle">Så glad for at du er her.</p>
+
+    <div class="btn-wrap">
+      <button class="btn" onclick="åpneModal()">
+        <span class="heart">❤️</span>
+        Se hvor mye jeg elsker deg
+      </button>
+    </div>
+  </main>
+
+  <div class="overlay" id="overlay" onclick="lukkModal(event)">
+    <div class="modal">
+      <div class="modal-hearts">💖</div>
+      <h2>Veldig, veldig mye</h2>
+      <p>Fra hjertet mitt til ditt — hvert sekund, hver dag.</p>
+      <p>Ord strekker ikke til, men her er et forsøk:</p>
+
+      <div class="love-meter">
+        <div class="love-bar" id="loveBar"></div>
+      </div>
+      <p class="love-label" id="loveLabel">Måler kjærlighet... 💕</p>
+
+      <button class="close-btn" onclick="lukkModal()">Lukk</button>
+    </div>
+  </div>
+
+  <footer>laget med HTML &amp; CSS ❤️</footer>
+
+  <script>
+    function åpneModal() {
+      document.getElementById('overlay').classList.add('show');
+      setTimeout(() => {
+        document.getElementById('loveBar').style.width = '100%';
+        setTimeout(() => {
+          document.getElementById('loveLabel').textContent = 'Uendelig mye! ♾️💕';
+        }, 1500);
+      }, 200);
+    }
+
+    function lukkModal(e) {
+      if (!e || e.target === document.getElementById('overlay') || e.currentTarget.classList.contains('close-btn')) {
+        document.getElementById('overlay').classList.remove('show');
+        document.getElementById('loveBar').style.width = '0%';
+        document.getElementById('loveLabel').textContent = 'Måler kjærlighet... 💕';
+      }
+    }
+  </script>
+
+</body>
+</html>
